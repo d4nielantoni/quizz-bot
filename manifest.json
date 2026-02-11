@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Quiz Bot Gemini",
+  "version": "1.0.0",
+  "description": "Lê perguntas do quiz e responde automaticamente usando Gemini",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "quiz-bot-gemini@extension",
+      "strict_min_version": "109.0"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://icev.digital/mod/quiz*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
