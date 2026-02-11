@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Load saved API key
-  browser.storage.sync.get(['geminiApiKey']).then((result) => {
+  chrome.storage.sync.get(['geminiApiKey'], (result) => {
     if (result.geminiApiKey) {
       document.getElementById('api-key-input').value = result.geminiApiKey;
     }
@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('save-api-key').addEventListener('click', () => {
     const key = document.getElementById('api-key-input').value.trim();
     if (key) {
-      browser.storage.sync.set({ geminiApiKey: key }).then(() => {
+      chrome.storage.sync.set({ geminiApiKey: key }, () => {
         alert('API Key salva!');
       });
     } else {
@@ -18,9 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('answer-quiz').addEventListener('click', () => {
-    browser.tabs.query({ active: true, currentWindow: true }).then((tabs) => {
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       if (tabs[0] && tabs[0].url.startsWith('https://icev.digital/mod/quiz')) {
-        browser.tabs.sendMessage(tabs[0].id, { type: 'RUN_QUIZ' });
+        chrome.tabs.sendMessage(tabs[0].id, { type: 'RUN_QUIZ' });
       } else {
         alert('Esta página não é um quiz válido.');
       }

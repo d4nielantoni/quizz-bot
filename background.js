@@ -1,21 +1,24 @@
-browser.runtime.onMessage.addListener((message, sender) => {
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type !== "ASK_GEMINI") return;
 
-  return browser.storage.sync.get(['geminiApiKey']).then(async (result) => {
+  chrome.storage.sync.get(['geminiApiKey'], async (result) => {
     const apiKey = result.geminiApiKey;
     if (!apiKey) {
       console.error("[QuizBot] API Key não configurada");
-      return { answer: null };
+      sendResponse({ answer: null });
+      return;
     }
 
     try {
       const answer = await askGemini(message.payload, apiKey);
-      return { answer };
+      sendResponse({ answer });
     } catch (err) {
       console.error("[QuizBot] Erro Gemini:", err);
-      return { answer: null };
+      sendResponse({ answer: null });
     }
   });
+
+  return true;
 });
 
 async function askGemini({ question, options }, apiKey) {

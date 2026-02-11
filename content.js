@@ -44,15 +44,17 @@
   }
 
   function sendToBackground(quiz, quizEl) {
-    browser.runtime.sendMessage({ type: "ASK_GEMINI", payload: quiz })
-      .then((response) => {
+    chrome.runtime.sendMessage(
+      { type: "ASK_GEMINI", payload: quiz },
+      (response) => {
         if (!response || !response.answer) {
           console.error("[QuizBot] Resposta inválida");
           return;
         }
 
         markAnswer(quizEl, response.answer);
-      });
+      }
+    );
   }
 
   function run() {
@@ -86,7 +88,7 @@
 //   injectUI();
 
   // Listen for messages from popup
-  browser.runtime.onMessage.addListener((message) => {
+  chrome.runtime.onMessage.addListener((message) => {
     if (message.type === 'RUN_QUIZ') {
       run();
     }
